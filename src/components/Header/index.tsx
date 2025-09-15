@@ -3,6 +3,7 @@ import { Rss, Moon, Sun } from "react-feather";
 
 import styles from "./header.module.css";
 import VisuallyHidden from "../VisuallyHidden";
+import Logo from "../Logo";
 
 interface HeaderProps extends ComponentProps<"header"> {
   initialTheme: "light" | "dark";
@@ -16,7 +17,7 @@ export default function Header({
 }: HeaderProps) {
   return (
     <header className={`${styles.wrapper} ${className}`} {...props}>
-      <h2>Header Logo</h2>
+      <Logo />
 
       <div className={styles.actions}>
         <a href="/" className={styles.action}>
