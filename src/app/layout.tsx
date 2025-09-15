@@ -9,6 +9,8 @@ import {
   LIGHT_TOKENS,
 } from "@/utils/constants";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
 
 import "./globals.css";
 
@@ -49,6 +51,7 @@ export default function RootLayout({
       <body>
         <Header initialTheme={theme} />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
