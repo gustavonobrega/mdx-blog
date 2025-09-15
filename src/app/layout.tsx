@@ -1,10 +1,16 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Work_Sans, Spline_Sans_Mono } from "next/font/google";
 
-import { BLOG_DESCRIPTION, BLOG_TITLE, LIGHT_TOKENS } from "@/utils/constants";
+import {
+  BLOG_DESCRIPTION,
+  BLOG_TITLE,
+  DARK_TOKENS,
+  LIGHT_TOKENS,
+} from "@/utils/constants";
+import Header from "@/components/Header";
 
 import "./globals.css";
-import type { CSSProperties } from "react";
 
 const mainFont = Work_Sans({
   subsets: ["latin"],
@@ -30,13 +36,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = "light";
+
   return (
     <html
       lang="en"
       className={`${mainFont.variable} ${monoFont.variable}`}
-      style={LIGHT_TOKENS as CSSProperties}
+      style={
+        theme ? (LIGHT_TOKENS as CSSProperties) : (DARK_TOKENS as CSSProperties)
+      }
     >
       <body>
+        <Header initialTheme={theme} />
         <main>{children}</main>
       </body>
     </html>
