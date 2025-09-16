@@ -32,7 +32,7 @@ export const LIGHT_COLORS = {
   "--color-backdrop-highlight": "hsl(50deg 100% 85%)",
   "--color-page-background": "hsl(50deg 100% 94%)",
   "--color-page-border": "transparent",
-  "--color-card-background'": "white",
+  "--color-card-background": "white",
   "--color-card-border": "transparent",
 };
 
@@ -66,7 +66,7 @@ export const DARK_COLORS = {
   "--color-backdrop-highlight": "hsl(256deg 40% 30%)",
   "--color-page-background": "transparent",
   "--color-page-border": "hsl(256deg 30% 50% / 0.2)",
-  "--color-card-background'": "hsl(256deg 20% 4%)",
+  "--color-card-background": "hsl(256deg 20% 4%)",
   "--color-card-border": "hsl(256deg 30% 50% / 0.2)",
 };
 
