@@ -135,7 +135,7 @@ p code {
 
 a {
   color: currentColor;
-  text-decoration-color: var(--color-primary);
+  text-decoration-color: var(--color-primary-500);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.125em;
   font-weight: 500;
