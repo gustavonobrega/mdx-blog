@@ -1,14 +1,17 @@
 import dynamic from "next/dynamic";
+import CodeSnippet from "@/components/CodeSnippet";
 
-const DivisionGroupsDemo = dynamic(() =>
-  import("@/components/DivisionGroupsDemo")
+const DivisionGroupsDemo = dynamic(
+  () => import("@/components/DivisionGroupsDemo")
 );
-const CircularColorsDemo = dynamic(() =>
-  import('@/components/CircularColorsDemo')
+const CircularColorsDemo = dynamic(
+  () => import("@/components/CircularColorsDemo")
 );
 
 const COMPONENT_MAP = {
-   DivisionGroupsDemo, CircularColorsDemo
-}
+  pre: CodeSnippet,
+  DivisionGroupsDemo,
+  CircularColorsDemo,
+};
 
-export default COMPONENT_MAP
+export default COMPONENT_MAP;
