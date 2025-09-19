@@ -8,6 +8,7 @@ import { BLOG_TITLE } from '@/utils/constants'
 import BlogHero from "@/components/BlogHero";
 
 import styles from "./post-slug.module.css";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }:  {
   params: Promise<{ postSlug: string }>;
@@ -36,7 +37,7 @@ export default async function BlogPost({
   const blogPostData = await loadBlogPost(postSlug);
 
   if (!blogPostData) {
-    return;
+    notFound();
   }
 
   const { frontmatter, content } = blogPostData;
