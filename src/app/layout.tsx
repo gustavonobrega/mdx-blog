@@ -1,16 +1,17 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Work_Sans, Spline_Sans_Mono } from "next/font/google";
 
 import {
   BLOG_DESCRIPTION,
   BLOG_TITLE,
+  COLOR_THEME_COOKIE_NAME,
   DARK_TOKENS,
   LIGHT_TOKENS,
 } from "@/utils/constants";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
 
 import "./globals.css";
 
@@ -33,19 +34,21 @@ export const metadata: Metadata = {
   description: BLOG_DESCRIPTION,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const theme = "light";
+  const savedTheme = (await cookies()).get(COLOR_THEME_COOKIE_NAME);
+  const theme = savedTheme?.value === "dark" ? "dark" : "light";
 
   return (
     <html
       lang="en"
       className={`${mainFont.variable} ${monoFont.variable}`}
+      data-color-theme={theme}
       style={
-        theme ? (LIGHT_TOKENS as CSSProperties) : (DARK_TOKENS as CSSProperties)
+        theme === "light" ? (LIGHT_TOKENS as CSSProperties) : (DARK_TOKENS as CSSProperties)
       }
     >
       <body>

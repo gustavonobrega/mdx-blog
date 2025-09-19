@@ -1,9 +1,14 @@
-import React, { type ComponentProps } from "react";
-import { Rss, Moon, Sun } from "react-feather";
+'use client';
 
-import styles from "./header.module.css";
+import React, { useState, type ComponentProps } from "react";
+import { Rss, Moon, Sun } from "react-feather";
+import Cookie from "js-cookie";
+
+import { COLOR_THEME_COOKIE_NAME, LIGHT_TOKENS, DARK_TOKENS } from '@/utils/constants'
 import VisuallyHidden from "../VisuallyHidden";
 import Logo from "../Logo";
+
+import styles from "./header.module.css";
 
 interface HeaderProps extends ComponentProps<"header"> {
   initialTheme: "light" | "dark";
@@ -15,6 +20,26 @@ export default function Header({
   className,
   ...props
 }: HeaderProps) {
+  const [theme, setTheme] = useState(initialTheme)
+
+   function handleToggleTheme() {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+
+    Cookie.set(COLOR_THEME_COOKIE_NAME, newTheme, {
+      expires: 1000,
+    });
+
+    const newTokens = newTheme === "light" ? LIGHT_TOKENS : DARK_TOKENS;
+    const root = document.documentElement;
+
+    root.setAttribute('data-color-theme', newTheme)
+    Object.entries(newTokens).forEach(([key, value]) => {
+      root.style.setProperty(key, value);
+    });
+  }
+
+
   return (
     <header className={`${styles.wrapper} ${className}`} {...props}>
       <Logo />
@@ -24,7 +49,7 @@ export default function Header({
           <Rss size="1.5rem" />
           <VisuallyHidden>View RSS feed</VisuallyHidden>
         </a>
-        <button className={styles.action}>
+        <button className={styles.action} onClick={handleToggleTheme}>
           {initialTheme === "light" ? (
             <Sun size="1.5rem" />
           ) : (
