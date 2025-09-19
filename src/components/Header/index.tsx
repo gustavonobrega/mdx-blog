@@ -45,7 +45,7 @@ export default function Header({
       <Logo />
 
       <div className={styles.actions}>
-        <a href="/" className={styles.action}>
+        <a href="/rss.xml" className={styles.action}>
           <Rss size="1.5rem" />
           <VisuallyHidden>View RSS feed</VisuallyHidden>
         </a>
